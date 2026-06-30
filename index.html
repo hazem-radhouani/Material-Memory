@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Material Memory: an architectural research archive documenting Al-Arg's vernacular construction through in-situ photographic capture and physically-based material reconstruction.">
+  <title>Material Memory | Architectural Research</title>
+
+  <!-- Favicon: abstract mark referencing the strata-rail segment/label motif used throughout the document -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312100e'/%3E%3Crect x='7' y='14.5' width='12' height='3' rx='1.5' fill='%23b87d40'/%3E%3Crect x='21' y='14.5' width='4' height='3' rx='1.5' fill='%23eee4d5'/%3E%3C/svg%3E">
+
+  <!-- Open Graph / Twitter Card: reuses the existing title and description verbatim, no new copy -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Material Memory | Architectural Research">
+  <meta property="og:description" content="Material Memory: an architectural research archive documenting Al-Arg's vernacular construction through in-situ photographic capture and physically-based material reconstruction.">
+  <meta property="og:image" content="Thesis Cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Material Memory | Architectural Research">
+  <meta name="twitter:description" content="Material Memory: an architectural research archive documenting Al-Arg's vernacular construction through in-situ photographic capture and physically-based material reconstruction.">
+  <meta name="twitter:image" content="Thesis Cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <script>
+    /* Progressive Enhancement: Unlocks JS-dependent CSS safely */
+    document.documentElement.classList.replace('no-js', 'js');
+  </script>
+
+  <!--
+    ASSET UTILIZATION AUDIT
+    All eighteen provided assets, referenced by exact manifest filename, and the section in which each appears.
+    1.  Thesis Cover.png .................................. #hero (Introduction / Project Identity)
+    2.  Al Arg ARIAL Render and My project proposal.png ..... #context (Site & Context)
+    3.  2 renders of al the project in the invenoment.png .... #proposal (Architectural Proposal)
+    4.  master plan zith project.png ........................ #masterplan (Master Plan)
+    5.  Axono of the project from past to future.png ......... #evolution (Design Evolution Process)
+    6.  Image of a stone wall.png ............................ #materiality (documentary source photo, paired with the Stone PBR set)
+    7.  Image to capture the atmosphere.png ................... #landscape (Landscape & Environmental Logic)
+    8.  Image for textures and colors.png ..................... #materiality (material and colour moodboard, opening the section)
+    9.  Clay.png ............................................. #materiality, Clay channel set, Albedo
+    10. Normal Map Clay.png ................................... #materiality, Clay channel set, Normal
+    11. Roughness Clay.png ................................... #materiality, Clay channel set, Roughness
+    12. Spec Clay.png ........................................ #materiality, Clay channel set, Specular
+    13. Clay ORD.png .......................................... #materiality, Clay channel set, ORD composite
+    14. StoneStone wall.png ................................... #materiality, Stone channel set, Albedo
+    15. StoneNormal Map.png ................................... #materiality, Stone channel set, Normal
+    16. StoneRoughness.png .................................... #materiality, Stone channel set, Roughness
+    17. Stone Specular Map.png ................................ #materiality, Stone channel set, Specular
+    18. StoneORD.png ........................................... #materiality, Stone channel set, ORD composite
+
+    Filename corrections applied per brief: .jpg extensions on the original five Clay references corrected to
+    the real provided .png files; "Normal Map Clay01.jpg" and "Specular Map.jpg" (stale names in the source
+    drafts) corrected to "Normal Map Clay.png" and "Stone Specular Map.png" respectively.
+
+    Section count: nav and section ids kept in strict 1:1 correspondence per the Existing Design System
+    requirement, expanded from 4 nav nodes (hero, context, methodology, materiality) to 10 (hero plus nine
+    numbered sections), tracing the build sequence: Site & Context, Contextual Analysis, Methodology,
+    Landscape & Environmental Logic, Design Evolution, Master Plan, Architectural Proposal, Materiality,
+    Conclusion.
+  -->
+
+  <style>
+    /* =========================================================================
+       1. TOKENS & SYSTEM BASE
+       ========================================================================= */
+    :root {
+      --surface-primary: #12100e;
+      --surface-elevated: #211d17;
+      --text-primary: #eee4d5;
+      --text-secondary: #a99782;
+      --border-subtle: rgba(196, 137, 77, 0.23);
+      --action-primary: #b87d40;
+
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'EB Garamond', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --text-xs: 0.800rem;
+      --text-sm: 1.000rem;
+      --text-base: 1.250rem;
+      --text-lg: 1.953rem;
+      --text-xl: 2.441rem;
+      /* Fluid h1: 2.25rem at a 320px viewport, reaching the original 3.815rem static
+         size by 768px and holding there. Same modular-scale ceiling as before; only
+         the floor and the ramp between are new, so nothing changes at >=768px. */
+      --text-xxl: clamp(2.25rem, 1.132rem + 5.59vw, 3.815rem);
+
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-6: 3rem;
+      --space-8: 4rem;
+
+      --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; background: var(--surface-primary); color: var(--text-primary); }
+    body { margin: 0; font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* Universal Focus Management (WCAG 2.2 AA) */
+    :focus:not(:focus-visible) { outline: none; }
+    /* Two-tone ring: the light outline plus a dark halo guarantees at least one ring
+       contrasts against any background the focused element happens to sit over,
+       including photographic content (e.g. citation refs/nav near image-heavy sections). */
+    :focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 4px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 6px var(--surface-primary);
+    }
+
+    .skip-link {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; white-space: nowrap;
+    }
+    .skip-link:focus-visible {
+      position: fixed; top: var(--space-3); left: var(--space-3); width: auto; height: auto; clip: auto; margin: 0;
+      background: var(--surface-elevated); color: var(--action-primary); padding: var(--space-2); z-index: 9999;
+      font-family: var(--font-mono); font-size: var(--text-sm); text-decoration: none;
+    }
+
+    /* =========================================================================
+       2. TYPOGRAPHY & LAYOUT
+       ========================================================================= */
+    h1, h2, h3, h4 { margin: 0 0 var(--space-3) 0; font-weight: 400; }
+    h1 { font-family: var(--font-display); font-size: var(--text-xxl); line-height: 1.05; margin-bottom: var(--space-4); }
+    h2 { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; }
+    h3 { font-family: var(--font-body); font-size: var(--text-lg); line-height: 1.3; }
+    h4 { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--action-primary); margin-bottom: var(--space-1); }
+
+    p { font-size: var(--text-base); margin: 0 0 var(--space-3) 0; max-width: 60ch; }
+    p:last-child { margin-bottom: 0; }
+    .caption { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: var(--space-1); }
+
+    .hero-line { display: block; }
+    .hero-line.accent { color: var(--action-primary); font-style: italic; }
+
+    .byline { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); margin: 0 0 0 0; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 var(--space-3); display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+
+    /* Intermediate tier (iPad portrait and similar): an 8-column grid, each col-span-N
+       value mapped proportionally from the 12-column system (N/12 * 8, rounded) so every
+       pairing that sums to 12 above also sums to 8 here, preserving the same ratios:
+       col-span-7+5 -> 5+3, col-span-8+4 -> 5+3. Solo col-span-8 blocks land at 5/8 (62.5%),
+       close to their 8/12 (66.7%) desktop proportion. */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .container { grid-template-columns: repeat(8, 1fr); gap: var(--space-3); padding: 0 var(--space-6); }
+      .col-span-4  { grid-column: span 3; }
+      .col-span-5  { grid-column: span 3; }
+      .col-span-6  { grid-column: span 4; }
+      .col-span-7  { grid-column: span 5; }
+      .col-span-8  { grid-column: span 5; }
+      .col-span-12 { grid-column: span 8; }
+    }
+
+    @media (min-width: 1024px) {
+      .container { grid-template-columns: repeat(12, 1fr); gap: var(--space-3); padding: 0 var(--space-8); }
+      .col-span-4 { grid-column: span 4; }
+      .col-span-5 { grid-column: span 5; }
+      .col-span-6 { grid-column: span 6; }
+      .col-span-7 { grid-column: span 7; }
+      .col-span-8 { grid-column: span 8; }
+      .col-span-12 { grid-column: span 12; }
+    }
+
+    section {
+      padding: 15vh 0;     /* fallback for browsers without small-viewport units */
+      padding: 15svh 0;    /* stable: ignores address-bar show/hide, the actual jump cause */
+      border-bottom: 1px solid var(--border-subtle); position: relative;
+    }
+    section:last-of-type { border-bottom: none; }
+    #hero {
+      padding: 25vh 0 15vh 0;
+      padding: 25svh 0 15svh 0;
+    }
+    .section-block + .section-block { margin-top: var(--space-8); }
+
+    /* =========================================================================
+       3. COMPONENTS & MEDIA INTEGRATION
+       ========================================================================= */
+    .strata-rail { position: fixed; right: 0.5cm; top: 50%; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: var(--space-2); list-style: none; padding: 0; margin: 0; max-height: 80vh; overflow-y: auto; }
+    .strata-node { display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--text-secondary); min-height: 32px; transition: all 180ms var(--ease-standard); }
+    .strata-rail--desktop .strata-node { flex-direction: row-reverse; }
+    .strata-seg { width: 24px; height: 1px; background: var(--text-secondary); transition: all 180ms var(--ease-standard); flex-shrink: 0; }
+    .strata-lbl { font-family: var(--font-mono); font-size: var(--text-xs); opacity: 0; transform: translateX(10px); transition: all 180ms var(--ease-standard); white-space: nowrap; }
+
+    /* Absolute State Mapping (ARIA-driven) */
+    .strata-node:hover .strata-seg,
+    .strata-node:focus-visible .strata-seg,
+    .strata-node[aria-current="step"] .strata-seg { width: 48px; height: 2px; background: var(--action-primary); }
+
+    .strata-node:hover .strata-lbl,
+    .strata-node:focus-visible .strata-lbl,
+    .strata-node[aria-current="step"] .strata-lbl { opacity: 1; transform: translateX(0); color: var(--text-primary); }
+
+    @media (max-width: 1023px) { .strata-rail--desktop { display: none; } }
+
+    /* Mobile/tablet nav equivalent (<1024px): a fixed bottom disclosure bar built on
+       native <details>/<summary> so it works without JS. The summary always answers
+       "where am I" (step + section label); opening it answers "let me jump" via the
+       same stepped rail markup reused inside, just restyled for touch. */
+    .strata-drawer { display: none; }
+    @media (max-width: 1023px) {
+      .strata-drawer {
+        display: flex; flex-direction: column;
+        position: fixed; inset: auto 0 0 0; z-index: 100;
+        background: var(--surface-elevated); border-top: 1px solid var(--border-subtle);
+        max-height: 70vh; max-height: 70svh; overflow: hidden;
+      }
+      .strata-drawer summary {
+        flex: 0 0 auto;
+        display: flex; align-items: center; gap: var(--space-2);
+        list-style: none; cursor: pointer; min-height: 24px;
+        padding: var(--space-2) var(--space-3);
+        padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+        font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary);
+      }
+      .strata-drawer summary::-webkit-details-marker { display: none; }
+      .strata-drawer summary { list-style: none; }
+      .strata-drawer[open] summary { border-bottom: 1px solid var(--border-subtle); }
+      .strata-bar-step { color: var(--action-primary); font-variant-numeric: tabular-nums; }
+      .strata-bar-label { flex: 1; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.05em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .strata-bar-count { opacity: 0.7; }
+      .strata-bar-chevron { width: 7px; height: 7px; flex-shrink: 0; border-right: 1.5px solid var(--text-secondary); border-bottom: 1.5px solid var(--text-secondary); transform: rotate(45deg); transition: transform 180ms var(--ease-standard); }
+      .strata-drawer[open] .strata-bar-chevron { transform: rotate(-135deg); }
+
+      /* flex: 1 1 auto + min-height: 0 lets this fill whatever space the summary
+         doesn't use and scroll internally, rather than guessing the summary's
+         rendered height with a fixed px subtraction */
+      .strata-rail--mobile {
+        position: static; left: auto; top: auto; transform: none; z-index: auto;
+        flex: 1 1 auto; min-height: 0;
+        flex-direction: column; gap: 0;
+        overflow-y: auto; padding: 0 var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+      }
+      .strata-rail--mobile .strata-node { min-height: 44px; border-bottom: 1px solid var(--border-subtle); }
+      .strata-rail--mobile .strata-node:last-child { border-bottom: none; }
+      .strata-rail--mobile .strata-seg { width: 16px; }
+      .strata-rail--mobile .strata-lbl { opacity: 1; transform: none; color: var(--text-secondary); white-space: normal; }
+      .strata-rail--mobile .strata-node:hover .strata-seg,
+      .strata-rail--mobile .strata-node:focus-visible .strata-seg,
+      .strata-rail--mobile .strata-node[aria-current="step"] .strata-seg { width: 28px; }
+      .strata-rail--mobile .strata-node:hover .strata-lbl,
+      .strata-rail--mobile .strata-node:focus-visible .strata-lbl,
+      .strata-rail--mobile .strata-node[aria-current="step"] .strata-lbl { color: var(--text-primary); }
+    }
+
+    .channel-grid { display: flex; gap: var(--space-3); margin-top: var(--space-4); padding-bottom: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--space-3); }
+    .channel-grid::after { content: ''; flex: 0 0 1px; }
+
+    .channel-card { flex: 0 0 85%; scroll-snap-align: center; background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 2px; overflow: hidden; }
+
+    /* Strict Image Constraints & Fallback Architecture */
+    .channel-card img {
+      width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block;
+      background-color: var(--surface-primary);
+      color: transparent; /* Hides raw text during successful load */
+    }
+
+    .channel-body { padding: var(--space-3); }
+    .channel-desc { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; margin: var(--space-1) 0 0 0; max-width: none; }
+
+    @media (min-width: 720px) {
+      .channel-grid { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+      .channel-card { flex: auto; }
+      .channel-grid::after { display: none; }
+    }
+    @media (min-width: 1024px) { .channel-grid { grid-template-columns: repeat(5, 1fr); gap: var(--space-2); } }
+
+    /* Carousel scroll-position cue: the 85% peek alone doesn't reliably signal "four more
+       cards exist" once a reader has scrolled past the first; these edge fades (matching
+       the surface colour, no dot-pagination) make remaining/passed content legible at a
+       glance. JS toggles opacity via data-at-start/data-at-end; default state (no JS)
+       still shows the leading edge as scrollable, which is accurate. */
+    .channel-grid-wrap { position: relative; }
+    @media (max-width: 719px) {
+      .channel-scroll-cue {
+        display: block; position: absolute; top: 0; bottom: var(--space-3); width: 28px;
+        pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease-standard);
+      }
+      .channel-scroll-cue--start { left: 0; background: linear-gradient(to right, var(--surface-primary), transparent); }
+      .channel-scroll-cue--end { right: 0; background: linear-gradient(to left, var(--surface-primary), transparent); opacity: 1; }
+      .channel-grid-wrap[data-at-start="false"] .channel-scroll-cue--start { opacity: 1; }
+      .channel-grid-wrap[data-at-end="true"] .channel-scroll-cue--end { opacity: 0; }
+    }
+    @media (min-width: 720px) { .channel-scroll-cue { display: none; } }
+
+    /* Editorial figure: full photography, renders, drawings, diagrams */
+    .figure { background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 2px; overflow: hidden; }
+    .figure img {
+      width: 100%; height: auto; object-fit: cover; display: block;
+      background-color: var(--surface-primary); color: transparent;
+    }
+    .figure figcaption { padding: var(--space-2) var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+
+    .channel-card img[data-error="true"],
+    .figure img[data-error="true"] {
+      color: var(--text-secondary); aspect-ratio: auto;
+      font-family: var(--font-mono); font-size: var(--text-xs);
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--space-3); text-align: center; object-fit: contain;
+    }
+
+    /* Quick stats row, hero */
+    .stat-row { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-3) 0 0 0; padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); list-style: none; }
+    .stat-item { display: flex; flex-direction: column; gap: 2px; }
+    .stat-value { font-family: var(--font-display); font-size: var(--text-lg); color: var(--action-primary); line-height: 1; }
+    .stat-label { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Keyword tags */
+    .tag-list { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-4) 0 0 0; padding: 0; list-style: none; }
+    .tag { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 2px; padding: 0.3em 0.7em; }
+
+    /* Pull quote */
+    .pull-quote { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.35; color: var(--text-primary); border-left: 2px solid var(--action-primary); padding-left: var(--space-3); margin: var(--space-4) 0; max-width: 38ch; }
+
+    /* Sequential methodology pipeline (genuine sequence, numbering carries meaning) */
+    .process-list { list-style: none; padding: 0; margin: var(--space-4) 0 0 0; display: flex; flex-direction: column; gap: var(--space-3); max-width: none; }
+    .process-step { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-2); align-items: baseline; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+    .process-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .process-num { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--action-primary); }
+    .process-title { font-family: var(--font-body); font-size: var(--text-base); margin: 0 0 0.25em 0; color: var(--text-primary); }
+    .process-desc { font-family: var(--font-body); font-size: var(--text-sm); color: var(--text-secondary); margin: 0; max-width: 56ch; }
+
+    /* Material biography metadata */
+    .bio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-3); margin: var(--space-3) 0 0 0; padding: var(--space-3); background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 2px; }
+    .bio-grid dl { display: contents; }
+    .bio-grid dt { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin: 0; }
+    .bio-grid dd { font-family: var(--font-body); font-size: var(--text-sm); color: var(--text-primary); margin: 0 0 var(--space-2) 0; }
+    .bio-note { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--text-secondary); font-style: italic; border-top: 1px solid var(--border-subtle); padding-top: var(--space-2); margin-top: 0; max-width: none; }
+
+    /* Citation apparatus. Underlined at rest (not just on hover/focus) so the link is
+       distinguishable by more than colour alone (WCAG 1.4.1). The ::after pseudo-element
+       expands the tap target to ~24x24px (WCAG 2.5.8) without inflating the visible glyph
+       or shifting surrounding text, since it's absolutely positioned and out of flow. */
+    .citation-ref {
+      position: relative;
+      color: var(--action-primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      font-size: 0.7em;
+      vertical-align: super;
+    }
+    .citation-ref:hover, .citation-ref:focus-visible { text-decoration-thickness: 2px; }
+    .citation-ref::after { content: ''; position: absolute; inset: -9px -8px; }
+    .citation-list { list-style: none; padding: var(--space-3) 0 0 0; margin: var(--space-4) 0 0 0; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); max-width: 70ch; }
+    .citation-list li { scroll-margin-top: var(--space-4); }
+
+    /* Conclusion closing elements */
+    .closing-line { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); line-height: 1.35; color: var(--text-primary); margin: var(--space-4) 0; max-width: 48ch; }
+    .dedication { font-family: var(--font-body); font-style: italic; font-size: var(--text-sm); color: var(--text-secondary); margin: var(--space-6) 0 0 0; max-width: 50ch; }
+
+    .footer-block { display: flex; flex-wrap: wrap; gap: var(--space-6); padding-top: var(--space-3); margin-top: var(--space-6); border-top: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+    .footer-block dt { color: var(--action-primary); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.9em; margin: 0 0 0.4em 0; }
+    .footer-block dd { color: var(--text-secondary); margin: 0; }
+
+    /* =========================================================================
+       4. MOTION ENGINE (JS-DEPENDENT)
+       ========================================================================= */
+    html.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 420ms var(--ease-standard), transform 420ms var(--ease-standard); }
+    html.js .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      html.js .reveal { opacity: 0; transform: none !important; transition: opacity 320ms linear !important; }
+      html.js .reveal.in { opacity: 1; transform: none !important; }
+    }
+
+    /* =========================================================================
+       5. PRINT (admissions committee may print/export to PDF)
+       ========================================================================= */
+    @media print {
+      @page { margin: 1.8cm; }
+
+      html, body { background: #ffffff; color: #1c1812; }
+      * { box-shadow: none !important; text-shadow: none !important; }
+
+      /* Screen-only chrome has no purpose on paper; reveal-on-scroll content must be
+         forced visible since no IntersectionObserver runs against a print layout */
+      .strata-rail--desktop, .strata-drawer, .channel-scroll-cue { display: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+
+      /* Full-width, single-column reading order; the 12/8-column grid exists for screens */
+      .container { display: block !important; max-width: 100%; padding: 0; }
+      .container > * { width: 100% !important; grid-column: auto !important; max-width: none !important; }
+
+      section {
+        padding: 0 0 1.2cm 0 !important;
+        border-bottom: 1pt solid #c9bba6;
+        position: static !important;
+      }
+      section + section { break-before: page; }
+      section:last-of-type { border-bottom: none; }
+
+      h1, h2, h3 { color: #1c1812; }
+      h4, .caption, .stat-label, .channel-desc, .citation-list, .footer-block,
+      .byline, .bio-grid dt { color: #4a4038; }
+      .hero-line.accent, h4, .stat-value { color: #8a5a2c; }
+
+      a, .citation-ref { color: #8a5a2c; text-decoration: underline; }
+      .citation-ref::after { content: none; }
+
+      .figure, .channel-card, .bio-grid { background: #faf7f1; border: 1pt solid #c9bba6; break-inside: avoid; }
+      .channel-card img, .figure img { background: #faf7f1; }
+      .channel-card img[data-error="true"], .figure img[data-error="true"] { color: #4a4038 !important; }
+      .process-step, blockquote, .channel-body { break-inside: avoid; }
+
+      /* Carousel only made sense as an on-screen scroll gesture; print it as a static grid */
+      .channel-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; overflow: visible !important; }
+
+      .pull-quote, .closing-line { color: #1c1812; border-left-color: #8a5a2c; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <nav aria-label="Table of Contents" class="strata-rail strata-rail--desktop">
+    <a href="#hero" class="strata-node" aria-current="step">
+      <span class="strata-seg"></span><span class="strata-lbl">Introduction</span>
+    </a>
+    <a href="#context" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">01. Site &amp; Context</span>
+    </a>
+    <a href="#decision" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">02. Contextual Analysis</span>
+    </a>
+    <a href="#methodology" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">03. Methodology</span>
+    </a>
+    <a href="#landscape" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">04. Landscape</span>
+    </a>
+    <a href="#evolution" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">05. Design Evolution</span>
+    </a>
+    <a href="#masterplan" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">06. Master Plan</span>
+    </a>
+    <a href="#proposal" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">07. Architectural Proposal</span>
+    </a>
+    <a href="#materiality" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">08. Materiality</span>
+    </a>
+    <a href="#conclusion" class="strata-node">
+      <span class="strata-seg"></span><span class="strata-lbl">09. Conclusion</span>
+    </a>
+  </nav>
+
+  <details class="strata-drawer">
+    <summary aria-label="Table of contents, current section and jump menu">
+      <span class="strata-bar-step" id="strata-bar-step" aria-hidden="true">00</span>
+      <span class="strata-bar-label" id="strata-bar-label">Introduction</span>
+      <span class="strata-bar-count" aria-hidden="true">/ 09</span>
+      <span class="strata-bar-chevron" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="Table of Contents" class="strata-rail strata-rail--mobile">
+      <a href="#hero" class="strata-node" aria-current="step">
+        <span class="strata-seg"></span><span class="strata-lbl">Introduction</span>
+      </a>
+      <a href="#context" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">01. Site &amp; Context</span>
+      </a>
+      <a href="#decision" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">02. Contextual Analysis</span>
+      </a>
+      <a href="#methodology" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">03. Methodology</span>
+      </a>
+      <a href="#landscape" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">04. Landscape</span>
+      </a>
+      <a href="#evolution" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">05. Design Evolution</span>
+      </a>
+      <a href="#masterplan" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">06. Master Plan</span>
+      </a>
+      <a href="#proposal" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">07. Architectural Proposal</span>
+      </a>
+      <a href="#materiality" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">08. Materiality</span>
+      </a>
+      <a href="#conclusion" class="strata-node">
+        <span class="strata-seg"></span><span class="strata-lbl">09. Conclusion</span>
+      </a>
+    </nav>
+  </details>
+
+  <main id="main">
+
+    <!-- ================= INTRODUCTION / PROJECT IDENTITY ================= -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="col-span-7 reveal">
+          <span class="caption">Independent Research Archive</span>
+          <h1 id="hero-title"><span class="hero-line">Material</span><span class="hero-line accent">Memory</span></h1>
+          <p>Physically-based documentation of vernacular constructive surfaces. Al-Arg, Jérid Region, Tunisia.</p>
+          <p class="byline">Hazem Radhouani · Graduate Architect · ENAU, University of Carthage · N 33°47′ / E 07°58′</p>
+
+          <ul class="stat-row">
+            <li class="stat-item"><span class="stat-value">2</span><span class="stat-label">Material Systems</span></li>
+            <li class="stat-item"><span class="stat-value">10</span><span class="stat-label">PBR Channels</span></li>
+            <li class="stat-item"><span class="stat-value">8</span><span class="stat-label">Pipeline Stages</span></li>
+          </ul>
+
+          <ul class="tag-list" lang="fr">
+            <li class="tag">Architecture vernaculaire</li>
+            <li class="tag">Jumeau numérique</li>
+            <li class="tag">BIM/HBIM</li>
+            <li class="tag">Transmission des savoirs</li>
+            <li class="tag">Médiation numérique</li>
+            <li class="tag">Résilience</li>
+          </ul>
+        </div>
+
+        <div class="col-span-5 reveal">
+          <figure class="figure">
+            <img src="Thesis Cover.png" width="695" height="987" style="aspect-ratio: 695/987;"
+                 alt="Cover of the graduation thesis 'Between the Poetics of Place and the Value of Heritage, To Revive the Spirit of Al Erg Village, Hammat Al Jarid,' showing a photograph of an al-fankar stone wall corridor at Al-Arg."
+                 loading="eager" fetchpriority="high" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Graduation thesis. National School of Architecture and Urban Planning of Tunis, University of Carthage. Awarded Highest Honours, Très Bien, by unanimous jury, February 2026.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01. SITE & CONTEXT ================= -->
+    <section id="context" aria-labelledby="context-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">01. Site &amp; Context</span>
+          <h2 id="context-title">Al-Arg, Jérid</h2>
+          <p>Al-Arg is an abandoned oasis settlement in the Jérid region of southern Tunisia, built over centuries of accumulated constructive knowledge: pisé earthen walls compressed in successive formwork lifts, al-fankar load-bearing dry-stone masonry, vaulted spaces refined to Saharan climate demands. Its inhabitants have dispersed; the settlement now exists in stages of ruin.</p>
+          <p>Before this work, no systematic documentation existed: no measured drawings, no material record, no digital representation. First engagement came in 2020, through measured surveys, documentary photography, and oral-history interviews. The 2026 graduation thesis, <em>Between the Poetics of Place and the Value of Heritage</em>, continued that work as the first systematic documentation of Al-Arg, drawing on four structured oral-history sessions with former inhabitants. This material archive extends the same commitment.</p>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <figure class="figure">
+            <img src="Al Arg ARIAL Render and My project proposal.png" width="1384" height="572" style="aspect-ratio: 1384/572;"
+                 alt="Aerial render of Al-Arg oasis at dusk, showing the architectural proposal sited within the palm grove and the existing ruined village fabric."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Aerial view situating the architectural proposal within Al-Arg's oasis fabric.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. CONTEXTUAL ANALYSIS ================= -->
+    <section id="decision" aria-labelledby="decision-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">02. Contextual Analysis</span>
+          <h2 id="decision-title">Why Capture, Not Download</h2>
+          <p>Commercial PBR texture libraries contain thousands of earthen and stone masonry surfaces. Using one would have been faster, and indistinguishable to an uninformed viewer. It would also have been wrong. Vernacular surfaces carry specific, non-interchangeable information: the grain density of particular alluvial soils, aggregate composition from local quarries, weathering patterns specific to that climate and exposure, finish that varies with each wall's compression technique. That information is the constructive knowledge this documentation is meant to transmit.</p>
+          <p>The work went to Al-Arg, photographed the real pisé and al-fankar surfaces in situ, and built every PBR channel from what was found there, without institutional mandate or research funding.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. METHODOLOGY ================= -->
+    <section id="methodology" aria-labelledby="method-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">03. Methodology</span>
+          <h2 id="method-title">Field to Data</h2>
+          <p>The methodology rejects synthetic texture libraries and treats in-situ photographic capture as a rigorous act of knowledge acquisition. The survey is never a neutral reflection of physical reality, but an active process of selecting which realities are translated into digital knowledge.<a href="#cite-1" class="citation-ref" id="ref-1">1</a> Each transformation in the pipeline is an interpretive decision that must be justified; keeping that chain traceable is what distinguishes documentation from illustration.</p>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="process-num">01</span>
+              <div>
+                <h3 class="process-title">Observe</h3>
+                <p class="process-desc">Physical engagement with Al-Arg's surfaces. Climate response, weathering, and construction logic registered before any equipment is deployed.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">02</span>
+              <div>
+                <h3 class="process-title">Capture</h3>
+                <p class="process-desc">In-situ photography of real pisé and al-fankar surfaces, controlled angular conditions, multiple exposures per surface.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">03</span>
+              <div>
+                <h3 class="process-title">Select</h3>
+                <p class="process-desc">Filtering for material fidelity: even surface coverage, minimal distortion, authentic colour temperature under Saharan light.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">04</span>
+              <div>
+                <h3 class="process-title">Process</h3>
+                <p class="process-desc">Base colour extraction, artefact removal, correction, and seamless tiling, producing the albedo maps.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">05</span>
+              <div>
+                <h3 class="process-title">Derive</h3>
+                <p class="process-desc">Full PBR channel set generated from the real surfaces: normal, roughness, specular, and ORD composite.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">06</span>
+              <div>
+                <h3 class="process-title">Encode</h3>
+                <p class="process-desc">Material graph construction in Unreal Engine, all PBR channels assembled and connected through visual programming.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">07</span>
+              <div>
+                <h3 class="process-title">Validate</h3>
+                <p class="process-desc">Optical calibration against in-situ reference photographs, parameters adjusted to match observed real-world behaviour.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <span class="process-num">08</span>
+              <div>
+                <h3 class="process-title">Transmit</h3>
+                <p class="process-desc">Two production-ready, editable PBR assets, reusable for future heritage visualisation and real-time documentation of Al-Arg.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p style="margin-top: var(--space-4);">Within Unreal Engine, the extracted maps are assembled into a logical material graph: not a rendering exercise, but a programmatic reconstruction of physical parameters. The nodes dictate how the digital material reacts to simulated sunlight, atmospheric conditions, and viewing angles, so the representation behaves accurately within a scalable real-time model.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. LANDSCAPE & ENVIRONMENTAL LOGIC ================= -->
+    <section id="landscape" aria-labelledby="landscape-title">
+      <div class="container">
+        <div class="col-span-12 reveal">
+          <span class="caption">04. Landscape &amp; Environmental Logic</span>
+          <h2 id="landscape-title">Atmosphere</h2>
+          <figure class="figure">
+            <img src="Image to capture the atmosphere.png" width="1391" height="981" style="aspect-ratio: 1391/981;"
+                 alt="Photographic moodboard documenting Al-Arg's atmosphere: vaulted corridors, stone archways, moonlight, sunset over the oasis, and informal portraits from fieldwork."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Atmosphere palette of Al-Arg, compiled from fieldwork photography.</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-span-8 reveal">
+          <blockquote class="pull-quote">"Every digital representation begins with a decision about what deserves to be preserved."</blockquote>
+          <p>Physical observation of Al-Arg's earthen structures precedes any photographic acquisition. Engagement with the material, its climate response, surface weathering, and construction technique comes first. The body is the first instrument.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. DESIGN EVOLUTION PROCESS ================= -->
+    <section id="evolution" aria-labelledby="evolution-title">
+      <div class="container">
+        <div class="col-span-5 reveal">
+          <span class="caption">05. Design Evolution Process</span>
+          <h2 id="evolution-title">Past to Future</h2>
+          <p>The axonometric sequence traces the proposal's relationship to the existing village fabric: the surveyed condition at the top, the site's spatial organisation at centre, and the proposed intervention below, connected along a single vertical axis.</p>
+        </div>
+
+        <div class="col-span-7 reveal">
+          <figure class="figure">
+            <img src="Axono of the project from past to future.png" width="680" height="978" style="aspect-ratio: 680/978;"
+                 alt="Exploded axonometric diagram showing three stacked layers: the surveyed existing village fabric, the site's spatial diagram, and the proposed architectural intervention, connected along a single vertical axis."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Design evolution, from surveyed condition to proposed intervention.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. MASTER PLAN ================= -->
+    <section id="masterplan" aria-labelledby="masterplan-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">06. Master Plan</span>
+          <h2 id="masterplan-title">Site-Wide Organisation</h2>
+          <p>The master plan registers the proposal within the existing settlement grain: courtyard sequences, party walls, and circulation inherited from the surveyed village fabric, set against the surrounding palm grove.</p>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <figure class="figure">
+            <img src="master plan zith project.png" width="1395" height="985" style="aspect-ratio: 1395/985;"
+                 alt="Master plan drawing of the Al-Arg proposal, showing courtyard organisation set within the surrounding palm grove and the existing village street pattern, with scale bar."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Master plan. Diagrams and sketches, drawn over the surveyed village fabric.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. ARCHITECTURAL PROPOSAL ================= -->
+    <section id="proposal" aria-labelledby="proposal-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">07. Architectural Proposal</span>
+          <h2 id="proposal-title">In Its Environment</h2>
+          <p>The proposal is read within its built environment: existing stone and earthen walls in the foreground, new construction set back within the line of palms beyond.</p>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <figure class="figure">
+            <img src="2 renders of al the project in the invenoment.png" width="680" height="383" style="aspect-ratio: 680/383;"
+                 alt="Render of the architectural proposal within its environment at dusk, showing existing stone walls in the foreground and new volumes set among palm trees beyond."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>The proposal situated within its built environment.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08. MATERIALITY & ATMOSPHERIC STUDIES ================= -->
+    <section id="materiality" aria-labelledby="material-title">
+      <div class="container">
+        <div class="col-span-12 reveal">
+          <span class="caption">08. Materiality &amp; Atmospheric Studies</span>
+          <h2 id="material-title">Material Reconstruction</h2>
+          <p>Two complete PBR material systems, each derived entirely from photographs taken at Al-Arg. No library assets, no generic substitutes.</p>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <figure class="figure">
+            <img src="Image for textures and colors.png" width="1389" height="984" style="aspect-ratio: 1389/984;"
+                 alt="Moodboard of textures and colours observed at Al-Arg: woven palm fibre, stone and earthen wall textures, and the resulting chromatic palette of blues, greens, ochres, and browns."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Palette of textures and colours in the oasis and village, compiled from fieldwork photography.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Clay / Pisé subsection -->
+        <div class="col-span-8 reveal section-block">
+          <h3>Pisé: Earthen System</h3>
+          <p>Compressed earth cast in successive horizontal lifts. The surface carries the formwork imprint, the grain of local earth, and decades of desert weathering: the primary constructive logic of Al-Arg.</p>
+        </div>
+
+        <div class="col-span-4 reveal section-block">
+          <div class="bio-grid">
+            <dl>
+              <dt>Site</dt><dd>Al-Arg, Southern Quarter</dd>
+              <dt>System</dt><dd>Pisé, Compacted Earth</dd>
+              <dt>Acquisition</dt><dd>In-Situ Photography</dd>
+              <dt>Lighting</dt><dd>Diffuse Afternoon</dd>
+              <dt>Channels</dt><dd>5 PBR Maps</dd>
+              <dt>Status</dt><dd>Research Prototype</dd>
+            </dl>
+            <p class="bio-note">Selected for the absence of modern repair interventions: an authentic timeline of climatic weathering and material resilience.</p>
+          </div>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <div class="channel-grid-wrap" data-at-start="true" data-at-end="false">
+          <div class="channel-grid">
+            <article class="channel-card">
+              <img src="Clay.png" width="893" height="893"
+                   alt="Clay albedo map: diffuse base colour of compressed Jérid earth under neutral illumination."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Albedo</h4>
+                <span class="caption">Base Colour</span>
+                <p class="channel-desc">Warm ochre of compressed Jérid earth: alluvial deposits, aggregate inclusions, decades of weathering.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="Normal Map Clay.png" width="893" height="893"
+                   alt="Clay normal map encoding the surface micro-geometry of compressed earth."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Normal</h4>
+                <span class="caption">Surface Vector</span>
+                <p class="channel-desc">Tangent-space encoding of aggregate protrusions, compression striations, and surface porosity.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="Roughness Clay.png" width="890" height="890"
+                   alt="Clay roughness map showing the microsurface scattering coefficient of the earthen wall."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Roughness</h4>
+                <span class="caption">Micro-surface</span>
+                <p class="channel-desc">High overall roughness, with local variation at aggregate inclusions and void formations.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="Spec Clay.png" width="893" height="893"
+                   alt="Clay specular map showing reflectance values across the earthen surface."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Specular</h4>
+                <span class="caption">Reflectance</span>
+                <p class="channel-desc">Uniformly low reflectance, consistent with matte earthen material, varying slightly at mineral inclusions.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="Clay ORD.png" width="894" height="894"
+                   alt="Clay ORD composite map combining occlusion, roughness, and displacement data."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>ORD</h4>
+                <span class="caption">Composite</span>
+                <p class="channel-desc">Combined occlusion, roughness, and displacement: self-shadowing and height data for parallax mapping.</p>
+              </div>
+            </article>
+          </div>
+          <span class="channel-scroll-cue channel-scroll-cue--start" aria-hidden="true"></span>
+          <span class="channel-scroll-cue channel-scroll-cue--end" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Stone / Al-fankar subsection -->
+        <div class="col-span-7 reveal section-block">
+          <h3>Al-Fankar: Load-Bearing Stone</h3>
+          <p>Irregular fieldstones laid without mortar, in courses specific to Jérid building tradition. The surface is defined by contrast: stone faces hold a slight mineral sheen, earth-filled joints remain fully diffuse.</p>
+          <div class="bio-grid">
+            <dl>
+              <dt>Site</dt><dd>Al-Arg, Load-bearing Walls</dd>
+              <dt>System</dt><dd>Al-fankar, Stone/Earth</dd>
+              <dt>Acquisition</dt><dd>In-Situ Photography</dd>
+              <dt>Encoding</dt><dd>PBR Node Graph</dd>
+              <dt>Channels</dt><dd>5 PBR Maps</dd>
+              <dt>Status</dt><dd>Research Prototype</dd>
+            </dl>
+            <p class="bio-note">Al-fankar is the dry-stone coursing specific to Jérid building tradition, where stone faces and earth joints encode differentiated optical behaviour.</p>
+          </div>
+        </div>
+
+        <div class="col-span-5 reveal section-block">
+          <figure class="figure">
+            <img src="Image of a stone wall.png" width="685" height="976" style="aspect-ratio: 685/976;"
+                 alt="Documentary photograph of an al-fankar dry-stone wall at Al-Arg, the source surface from which the five PBR channels below were derived, with an epigraph on acts of reading and encounter from the original thesis document."
+                 loading="lazy" decoding="async"
+                 onerror="this.setAttribute('data-error', 'true')">
+            <figcaption>Field source. The actual wall photographed for the Stone PBR set.</figcaption>
+          </figure>
+        </div>
+
+        <div class="col-span-12 reveal">
+          <div class="channel-grid-wrap" data-at-start="true" data-at-end="false">
+          <div class="channel-grid">
+            <article class="channel-card">
+              <img src="StoneStone wall.png" width="893" height="893"
+                   alt="Stone albedo map: the chromatic identity of al-fankar stonework under neutral illumination."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Albedo</h4>
+                <span class="caption">Base Colour</span>
+                <p class="channel-desc">Warm sandy limestone of Tozeur oasis geology, mortar joints, and surface degradation from desert exposure.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="StoneNormal Map.png" width="892" height="892"
+                   alt="Stone normal map encoding the micro-geometry of the dry-stone masonry."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Normal</h4>
+                <span class="caption">Surface Vector</span>
+                <p class="channel-desc">Stone face relief, mortar joint depth, fracture lines, and aggregate texture, encoded as tangent-space vectors.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="StoneRoughness.png" width="892" height="892"
+                   alt="Stone roughness map showing variable roughness across stone faces and mortar joints."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Roughness</h4>
+                <span class="caption">Micro-surface</span>
+                <p class="channel-desc">Moderate roughness on stone faces with crystalline variation; higher values at eroded mortar joints.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="Stone Specular Map.png" width="887" height="887"
+                   alt="Stone specular map showing selective reflectivity between stone faces and earth-filled joints."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>Specular</h4>
+                <span class="caption">Reflectance</span>
+                <p class="channel-desc">Selective reflectivity: mineral sheen on stone faces, none on earth-filled joints, minor wear at contact points.</p>
+              </div>
+            </article>
+
+            <article class="channel-card">
+              <img src="StoneORD.png" width="890" height="890"
+                   alt="Stone ORD composite map combining occlusion, roughness, and displacement data for the masonry system."
+                   loading="lazy" decoding="async"
+                   onerror="this.setAttribute('data-error', 'true')">
+              <div class="channel-body">
+                <h4>ORD</h4>
+                <span class="caption">Composite</span>
+                <p class="channel-desc">Strong self-shadowing at joint crevices and stone edges, defining masonry depth under any lighting.</p>
+              </div>
+            </article>
+          </div>
+          <span class="channel-scroll-cue channel-scroll-cue--start" aria-hidden="true"></span>
+          <span class="channel-scroll-cue channel-scroll-cue--end" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09. CONCLUSION ================= -->
+    <section id="conclusion" aria-labelledby="conclusion-title">
+      <div class="container">
+        <div class="col-span-8 reveal">
+          <span class="caption">09. Conclusion</span>
+          <h2 id="conclusion-title">Discussion &amp; Trajectory</h2>
+
+          <p>A rigorous methodology must transparently define its boundaries. This study documents visual morphology, surface behaviour, and light interaction of Al-Arg's materials. It also recognises what remains to be structured for a comprehensive heritage digital twin: internal structural composition of pisé walls, moisture absorption and evolution cycles, semantic HBIM information layers, local community memory and oral knowledge, thermal and acoustic performance data. The transition from a 3D model to a true digital twin requires a bidirectional flow of environmental and semantic data,<a href="#cite-2" class="citation-ref" id="ref-2">2</a> precisely the gap this prototype methodology begins to address.</p>
+
+          <p>Future research perspectives include application to Indonesian vernacular architecture contexts, integration with digital mediation devices for full digital twins, AI-assisted decision support for heritage stakeholders, parametric light simulation from vernacular material data, and community participation protocols for knowledge encoding. These limitations define the natural trajectory of the proposed doctoral research: to transpose this methodological framework to Indonesian vernacular architecture, enrich material models with deep semantic data, and develop a rigorous simulation of how atmospheric illumination interacts with vernacular surfaces, leveraging digital twins to preserve the phenomenological essence of heritage spaces.</p>
+
+          <blockquote class="pull-quote">"The proposed research asks how digital technologies can document, structure, and transmit the constructive knowledge embedded in vernacular heritage. This material archive is a working prototype of that answer, built independently, before the research programme existed."</blockquote>
+
+          <p>The methodology demonstrated here, field capture, photometric processing, PBR channel derivation, real-time material authoring, is not primarily proof of technical skill. It is an argument about what responsible heritage documentation requires: when the knowledge carried by a vernacular surface is specific to that surface, documentation must begin from that surface, and the digital twin follows from this commitment rather than the other way around. A pipeline developed for Al-Arg scales to any vernacular tradition encoding constructive knowledge in earthen and masonry materials: precisely the generalisation the proposed doctoral research formalises. The foundation has already been laid, independently, without institutional support.</p>
+
+          <p class="closing-line">"The doctoral research at LARSH-DeVisu does not need to teach this candidate how to begin. It can begin from where this work ends."</p>
+
+          <p class="dedication">Dedicated to the builders of Al-Arg, whose knowledge survives not only in architecture, but in the materials that continue to bear its memory.</p>
+
+          <ol class="citation-list">
+            <li id="cite-1">1. De Luca, L. (2006): the architectural survey is never a neutral reflection of physical reality, but an active process of selecting which physical realities are translated into digital knowledge.</li>
+            <li id="cite-2">2. Barricelli, B. R. et al. (2019) and Fuller, A. et al. (2020): the transition from a 3D model to a true digital twin requires a bidirectional flow of environmental and semantic data.</li>
+          </ol>
+
+          <dl class="footer-block">
+            <div>
+              <dt>Application</dt>
+              <dd>ADUM Ref. 75844, LARSH-DeVisu, UPHF Valenciennes. Deadline 30 September 2026.</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd>hazemradhouani@gmail.com, +216 99 689 270</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // 1. Reveal Animation Engine
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 }); // Fires safely right after element enters
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // 2. Deterministic TOC Synchronization Engine
+      const sections = document.querySelectorAll('main section[id]');
+      const navNodes = document.querySelectorAll('.strata-node');
+      const sectionRatios = new Map();
+
+      // Desktop rail order doubles as the canonical step/label source for the
+      // mobile bar, so its text is reused live rather than duplicated as new copy.
+      const desktopNodes = document.querySelectorAll('.strata-rail--desktop .strata-node');
+      const barStepEl = document.getElementById('strata-bar-step');
+      const barLabelEl = document.getElementById('strata-bar-label');
+
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          sectionRatios.set(entry.target.id, entry.intersectionRatio);
+        });
+
+        let maxRatio = 0;
+        let activeId = null;
+
+        // Determine which section currently occupies the most viewport area
+        sectionRatios.forEach((ratio, id) => {
+          if (ratio > maxRatio) {
+            maxRatio = ratio;
+            activeId = id;
+          }
+        });
+
+        // Apply state strictly to the winning section if it is visible
+        if (activeId && maxRatio > 0) {
+          navNodes.forEach(node => {
+            if (node.getAttribute('href') === `#${activeId}`) {
+              node.setAttribute('aria-current', 'step');
+            } else {
+              node.removeAttribute('aria-current');
+            }
+          });
+
+          if (barStepEl && barLabelEl) {
+            const idx = Array.from(desktopNodes).findIndex(n => n.getAttribute('href') === `#${activeId}`);
+            if (idx > -1) {
+              const lbl = desktopNodes[idx].querySelector('.strata-lbl');
+              barStepEl.textContent = String(idx).padStart(2, '0');
+              if (lbl) barLabelEl.textContent = lbl.textContent;
+            }
+          }
+        }
+      }, {
+        // Strict threshold requirement met; tracking visibility in quarters
+        threshold: [0.25, 0.5, 0.75]
+      });
+
+      sections.forEach(sec => navObserver.observe(sec));
+
+      // 3. Mobile Drawer: close after a jump so the destination section isn't
+      // immediately obscured by the open panel
+      const mobileDrawer = document.querySelector('.strata-drawer');
+      if (mobileDrawer) {
+        mobileDrawer.querySelectorAll('.strata-node').forEach(link => {
+          link.addEventListener('click', () => { mobileDrawer.removeAttribute('open'); });
+        });
+      }
+
+      // 4. Carousel Scroll-Cue Engine: signals offscreen channel cards on the
+      // mobile horizontal scroller without resorting to dot pagination
+      const channelWraps = document.querySelectorAll('.channel-grid-wrap');
+      channelWraps.forEach(wrap => {
+        const grid = wrap.querySelector('.channel-grid');
+        if (!grid) return;
+        let ticking = false;
+        const update = () => {
+          const max = grid.scrollWidth - grid.clientWidth;
+          wrap.dataset.atStart = grid.scrollLeft <= 2;
+          wrap.dataset.atEnd = max <= 2 || grid.scrollLeft >= max - 2;
+          ticking = false;
+        };
+        update();
+        grid.addEventListener('scroll', () => {
+          if (!ticking) { requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+      });
+    });
+  </script>
+</body>
+</html>
